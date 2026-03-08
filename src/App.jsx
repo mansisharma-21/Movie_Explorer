@@ -1,0 +1,25 @@
+import React from 'react'
+import Home from './pages/Home'
+import Favourite from './Pages/Favourite'
+import Movies from './Pages/Movies'
+import MovieDetails from './Pages/MovieDetails'
+import Error from './Pages/Error'
+import { BrowserRouter,Routes,Route } from 'react-router-dom'
+import Navbar from './Components/Navbar'
+
+const App = () => {
+  return (
+  <BrowserRouter>
+  <Navbar/>
+  <Routes>
+    <Route path="/" element={<Home/>}/>
+    <Route path="/movies" element={<Movies/>}/>
+      <Route path="/movie-details" element={<MovieDetails/>}/>
+        <Route path="/fav" element={<Favourite/>}/>
+          <Route path="*" element={<Error/>}/>
+  </Routes>
+  </BrowserRouter>
+  )
+}
+
+export default App
